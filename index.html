@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Два пончика и чашка кофе</title>
+    <!-- Подключаем чистый современный шрифт, похожий на системный шрифт Apple -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Премиальная кофейная палитра и переменные */
+        :root {
+            --bg-primary: #FCFBF9; /* Очень легкий кремовый оттенок */
+            --bg-secondary: #F5F3EFE6;
+            --text-main: #1D1D1F; /* Эппловский темно-серый/почти черный */
+            --text-muted: #86868B;
+            --accent: #A67C52; /* Приглушенный карамельный */
+            --dark-coffee: #2C1E16;
+            --surface: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased; /* Сглаживание шрифтов в стиле macOS */
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-primary);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* Элегантная типографика */
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            line-height: 1.6;
+        }
+
+        /* Навигация (Эффект матового стекла Apple) */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(252, 251, 249, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease, opacity 0.2s ease;
+            opacity: 0.8;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* Главный экран (Hero Section) */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Минималистичный фоновый акцент */
+        .hero-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1552689486-f6773047d19f?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            opacity: 0.08; /* Очень легкий намек на текстуру кофе */
+            z-index: -1;
+        }
+
+        #home h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            max-width: 900px;
+            color: var(--dark-coffee);
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        #home p {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.1rem 2.8rem;
+            background-color: var(--dark-coffee);
+            color: var(--surface);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            border-radius: 980px; /* Фирменная кнопка-таблетка */
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(166, 124, 82, 0.3);
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 8rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-coffee);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+        }
+
+        /* Секция "О нас" */
+        #about .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-coffee);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .about-image-wrapper:hover .about-image {
+            transform: scale(1.05);
+        }
+
+        /* Секция "Меню" */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Ровно 3 колонки */
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background-color: var(--surface);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: left;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .menu-img-container {
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            aspect-ratio: 1/1;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-img {
+            transform: scale(1.04);
+        }
+
+        .menu-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .menu-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--dark-coffee);
+            background: var(--bg-primary);
+            align-self: flex-start;
+            padding: 0.5rem 1.2rem;
+            border-radius: 980px;
+        }
+
+        /* Секция "Контакты" */
+        #contact {
+            background-color: var(--surface);
+            border-radius: 40px;
+            padding: 6rem 5%;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            background: var(--bg-primary);
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            color: var(--dark-coffee);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 2rem 0 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Анимации */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            #home h1 {
+                font-size: 2.8rem;
+            }
+
+            #home p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            #about .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image-wrapper {
+                order: -1;
+                aspect-ratio: 1/1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <a href="#home" class="logo">Два пончика <span>&</span> Кофе</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">История</a></li>
+                <li><a href="#menu">Избранное</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <h1>Совершенство в каждой чашке.</h1>
+        <p>Идеальный кофе. Тающие во рту пончики. Ничего лишнего. Начните свой день с безупречного вкуса.</p>
+        <a href="#menu" class="btn">Смотреть меню</a>
+    </section>
+
+    <!-- Секция О нас -->
+    <section id="about">
+        <h2 class="section-title">Магия вкуса.</h2>
+        <p class="section-subtitle">Создано с вниманием к мельчайшим деталям.</p>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Традиции и инновации.</h3>
+                <p>Мы верим, что счастье кроется в простоте. Именно поэтому мы сфокусировались только на двух вещах — и довели их до абсолютного идеала.</p>
+                <p>Зерна 100% арабики свежей обжарки и фирменное тесто, которое замешивается каждое утро. Наш процесс создания пончиков и заваривания кофе — это точная наука, помноженная на искреннюю страсть.</p>
+            </div>
+            <div class="about-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=800" alt="Свежие пончики и кофе" class="about-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Меню (Ровно 3 позиции) -->
+    <section id="menu">
+        <h2 class="section-title">Знакомьтесь. Наши хиты.</h2>
+        <p class="section-subtitle">Только самое лучшее.</p>
+        
+        <div class="menu-grid">
+            <!-- Товар 1 (Обновленная картинка Капучино) -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=600" alt="Фирменный Капучино" class="menu-img">
+                </div>
+                <h3>Фирменный Капучино</h3>
+                <p>Эспрессо идеальной экстракции и микропена из фермерского молока с бархатистой текстурой.</p>
+                <div class="price">250 ₽</div>
+            </div>
+            <!-- Товар 2 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=600" alt="Классический Пончик" class="menu-img">
+                </div>
+                <h3>Классический Пончик</h3>
+                <p>Воздушное теплое тесто, покрытое тончайшим слоем натуральной сахарной глазури.</p>
+                <div class="price">120 ₽</div>
+            </div>
+            <!-- Товар 3 -->
+            <div class="menu-card">
+                <div class="menu-img-container">
+                    <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&q=80&w=600" alt="Шоколадный Пончик" class="menu-img">
+                </div>
+                <h3>Двойной Шоколад</h3>
+                <p>Премиальный бельгийский шоколад снаружи и нежнейший заварной крем внутри.</p>
+                <div class="price">150 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Контакты -->
+    <section id="contact">
+        <h2 class="section-title">Мы здесь.</h2>
+        <p class="section-subtitle">Заходите в гости за идеальным утром.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h3>Локация</h3>
+                <p>ул. Кофейная, д. 15<br>г. Москва, 101000</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🕒</div>
+                <h3>Часы работы</h3>
+                <p>Пн - Пт: 07:30 - 21:00<br>Сб - Вс: 08:30 - 22:00</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <h3>Связь</h3>
+                <p>+7 (999) 123-45-67<br>hello@twodonuts.ru</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2024 Два пончика и чашка кофе. Разработано с любовью к деталям.</p>
+    </footer>
+
+</body>
+</html>
